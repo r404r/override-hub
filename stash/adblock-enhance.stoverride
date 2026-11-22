@@ -1,0 +1,67 @@
+# Stash 去广告增强覆写
+# ------------------------------------------------------------------
+# 用途：在 Thomas 现行主配置 ACL4SSR_Online_Full_WithIcon.yaml 之上补强网页/应用去广告。
+# 主配置已有 BanAD + BanProgramAD，本覆写只补它缺的三组（不重复、不改主配置）：
+#   1. AWAvenueAds      秋风去广告，专攻国内 App/网站广告与埋点，981 条，轻量
+#   2. BanEasyListChina EasyList 的中国补充表，5509 条，专攻中文站网页广告
+#   3. BanEasyList      EasyList 主表，网页广告联盟的大头（文件较大，约 1.4MB）
+# 三组规则全部走主配置已有的「广告拦截」策略组（默认 REJECT，可在组里切 DIRECT 临时放行），
+# 误杀时不用改文件，去策略组切换即可。
+#
+# 导入方法（Stash）：
+#   覆写 → 右上角 + → 从文件导入（或把本文件 AirDrop/文件 App 送到手机后用 Stash 打开）
+#   → 启用本覆写 → 回到配置页下拉刷新/重载配置 → 在「规则集」里确认三组已下载成功。
+# 排序：本覆写如同时启用了其他覆写，把它放在靠前位置即可；规则默认插入主配置 rules 最前面。
+#
+# 能力边界（实话）：
+#   本覆写是网络层拦截，只能拦「从广告域名加载」的广告。
+#   小说站把广告用本站域名/内嵌脚本直接塞进正文的那种（如 UU看书正文中间的内嵌块），
+#   网络层拦不干净，残留的要靠 Safari 内容拦截器（AdGuard 元素隐藏）或 Brave 补刀。
+#   不含任何 MITM/脚本，不需要装证书，不改 DNS，不动节点与分流。
+#
+# 定点拦截（2026-11-22 真浏览器拆解 UU看书章节页实测）：
+#   该页两块正文前广告均为外部广告网络的 iframe，与正文（本站纯文本）完全分离：
+#   大图位 = political-effort.com（轮换创意，ToggleVPN 只是其中一帧）
+#   BTC 位  = A-Ads（acceptable.a-ads.com 投放 / click.a-ads.com 跳转 / static.a-ads.com 素材）
+#   下方 rules 头两条即针对这两个域名，拦它们不影响 uukanshu.cc 正文与翻页。
+#
+# 规则源核验（2026-11-22 实测 HTTP 200，与主配置同走 jsDelivr CDN）：
+#   AWAvenue v1.7.9（2026-11-16 更新）/ BanEasyListChina（2026-11-21 更新，5509 条）
+# ------------------------------------------------------------------
+
+name: 🚫 去广告增强
+desc: |-
+  补强网页与应用去广告：AWAvenue 秋风 + EasyListChina + EasyList
+  走主配置「广告拦截」组（默认 REJECT，可切 DIRECT 放行）
+  纯规则覆写，无 MITM、无脚本、不改 DNS
+
+rule-providers:
+  AWAvenueAds:
+    url: https://testingcf.jsdelivr.net/gh/TG-Twilight/AWAvenue-Ads-Rule@main/Filters/AWAvenue-Ads-Rule-Clash.yaml
+    path: ./ruleset/AWAvenueAds.yaml
+    behavior: domain
+    interval: 86400
+    format: yaml
+    type: http
+  BanEasyListChina:
+    url: https://testingcf.jsdelivr.net/gh/ACL4SSR/ACL4SSR@master/Clash/BanEasyListChina.list
+    path: ./ruleset/BanEasyListChina.list
+    behavior: classical
+    interval: 86400
+    format: text
+    type: http
+  BanEasyList:
+    url: https://testingcf.jsdelivr.net/gh/ACL4SSR/ACL4SSR@master/Clash/BanEasyList.list
+    path: ./ruleset/BanEasyList.list
+    behavior: classical
+    interval: 86400
+    format: text
+    type: http
+
+rules:
+  # 定点：UU看书章节页实测的两个广告网络（2026-11-22），只拦广告域名，不碰正文站
+  - "DOMAIN-SUFFIX,political-effort.com,广告拦截"
+  - "DOMAIN-SUFFIX,a-ads.com,广告拦截"
+  - "RULE-SET,AWAvenueAds,广告拦截"
+  - "RULE-SET,BanEasyListChina,广告拦截"
+  - "RULE-SET,BanEasyList,广告拦截"

@@ -124,6 +124,15 @@ Stash 专用覆写（`.stoverride`），只做一件事：拒绝 UDP/443，让 H
 - **验证范围**：规则语法与语义在 Mihomo v1.19.31 真内核上实测通过（UDP→:443 命中 `AND((Network,udp) && (DstPort,443))` 落 REJECT，UDP→:53 不受影响，`mihomo -t` rc 0）；Stash 侧的判定全部来自官方文档原文（覆写页 2026-10-14、规则类型页 2026-08-25），**没有在 iOS/macOS 设备上运行过**，不对延迟、连通性或省电作任何声称。
 - 回滚：在 Stash 中停用该覆写即可，不影响主覆写。
 
+[stash/adblock-enhance.stoverride](https://raw.githubusercontent.com/r404r/override-hub/main/stash/adblock-enhance.stoverride)
+
+Stash 专用去广告增强覆写。主覆写已有 BanAD + BanProgramAD，本文件只补它缺的三组规则集（AWAvenue 秋风去广告、BanEasyListChina、BanEasyList），并带两条定点拦截；全部走主覆写的「广告拦截」策略组（默认 `REJECT`，误杀时在组里切 `DIRECT` 即可放行）。纯规则覆写，无 MITM、无脚本、不改 DNS。
+
+- **导入**：在 Stash 中添加远程覆写，粘贴上面的链接并启用；或下载文件后从文件导入。规则默认插入主覆写 rules 最前面，广告域名在命中 `MATCH` 之前先被拦。
+- **定点拦截的来历**：2026-11-22 用真浏览器拆解 UU看书章节页（`uukanshu.cc/book/27529/17863013.html`）实测——正文前两块广告均为外部广告网络的 iframe，大图位来自 `political-effort.com`（轮换创意），BTC 位来自 A-Ads（`acceptable.a-ads.com` 投放、`click.a-ads.com` 跳转、`static.a-ads.com` 素材），正文是本站纯文本，与广告域名完全分离，所以只拦这两个域名后缀不影响正文与翻页。
+- **验证范围**：2026-11-22 在 iPhone 的 Stash 上实测导入成功，UU看书章节页广告消失、正文正常显示（机主实测回报）。这是网络层拦截：广告改用本站域名内嵌投放时拦不干净，需另配浏览器内容拦截器（元素隐藏）。
+- 回滚：在 Stash 中停用该覆写即可，不影响主覆写。
+
 ### 塔台（Tower）
 
 [ACL4SSR_Online_Full_WithIcon.tower.ini](https://raw.githubusercontent.com/r404r/override-hub/main/yaml/ACL4SSR_Online_Full_WithIcon.tower.ini)
