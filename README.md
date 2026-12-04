@@ -113,6 +113,29 @@
 
 ### Stash（iOS/macOS）
 
+#### UDP 手选与验收
+
+[stash/udp-verified-outbound.stoverride](https://raw.githubusercontent.com/r404r/override-hub/main/stash/udp-verified-outbound.stoverride)
+
+可选覆写。用 `UDP 已验节点` 手选组处理 Telegram 规则集、主覆写补充的 4 个 Telegram 网段，以及 `Epic`、`Origin`、`Sony`、`Steam`、`Nintendo` 五个规则集命中的 UDP。TCP 继续走主覆写。游戏服务器或 Telegram 点对点通话的 IP 可能不在这些规则里，按连接详情判断实际命中范围。
+
+1. **先测节点再填名单。** 用原配置和单个固定节点做一次真实 UDP 收发，例如 Telegram 中继语音双向有声音，且连接详情里确实有 UDP。URL 延迟测速只测 HTTP。下载覆写，在本地 `proxies` 中写入已通过测试的节点原名，并保留首项 `REJECT`。订阅通过 `proxy-providers` 供节点时，可在该组增加 `use` 和只匹配通过测试节点原名的 `filter`，保留显式的 `REJECT`。启用后在组内点选已验节点。没有点选可用节点时，默认选择 `REJECT`。 [Stash 策略组](https://stash.wiki/proxy-protocols/proxy-groups) · [Stash 延迟测试](https://stash.wiki/proxy-protocols/proxy-benchmark)
+2. **核对覆写顺序。** 把它放在主覆写下方，让这些 UDP 规则在整合后排到主规则之前。先确认现有直连例外、广告拦截等规则有没有与它重叠。如果重叠，删除本覆写中对应范围，或将需要优先的例外放到这组规则之前。仅需语音或游戏时，可在本地删掉另一类规则。 [Stash 覆写合并顺序](https://stash.wiki/configuration/override)
+3. **验收 UDP 入站。** 用「规则」模式启动 Stash 隧道，发起一条新语音或游戏会话。确认连接详情有 `UDP`、预期规则、最终节点和双向流量。没看到记录时，先查 Stash 隧道是否接管了该流量。有双栈网络时，分别用实际 IPv4、IPv6 UDP 目标验证。IPv6 字面地址流量要进 Stash 隧道时，按需启用 `Tunnel IPv6 路由`。开始新会话后，再手选 `REJECT` 检查同一范围的 UDP 会被拦下，测完切回已验节点。 [Stash 连接详情](https://stash.wiki/en/features/http-api#connections) · [Stash IPv6](https://stash.wiki/faq/ipv6-compatible)
+4. **对照同域名的 TCP 和 UDP。** 用同一个已验节点，在同一主机分别发起 HTTP/2 和 HTTP/3，比较连接详情的目标、命中规则和最终出站。若 UDP 只显示 IP 并走了不同策略，先查 DNS 记录与 Fake IP 映射。仍缺域名时，在测试设备上对照启停 Stash 的「嗅探域名」，每次重新建立连接。Mihomo 可在客户端现有 `sniffer` 中启用 `QUIC`、设置 `ports: [443]` 和 `override-destination: false`。从纯 IP 流量恢复域名时还需 `parse-pure-ip: true`。已有嗅探项目可一起保留。 [Stash DNS](https://stash.wiki/features/dns-server) · [Stash HTTP 引擎](https://stash.wiki/http-engine/intro) · [Mihomo 嗅探](https://wiki.metacubex.one/config/sniff/)
+
+回滚时停用这份覆写，关闭该测试会话后重新连接。
+
+#### 按域名限制 UDP/443
+
+[stash/block-quic-by-domain.stoverride](https://raw.githubusercontent.com/r404r/override-hub/main/stash/block-quic-by-domain.stoverride)
+
+可选覆写。先在同一节点确认某个主机的 HTTP/3 反复失败而 HTTP/2 可用，再把本地副本里的示例域名 `example.com` 换成该主机名。每个主机一条，只有明确需要拦子域时才用 `DOMAIN-SUFFIX`。规则仅匹配指定主机的 UDP/443。若连接只显示 IP，先按上一步恢复域名识别。把此覆写放在主覆写和 UDP 手选覆写下方，使这条规则排在前面。停用下方的全局 `Block QUIC` 覆写后，再检查指定主机的 UDP/443 被拒、TCP 可用，且其他主机未命中此规则。回滚时停用此覆写。
+
+Stash 官方文档说明，代理默认拦截 QUIC。若要做 HTTP/3 正常转发的对照测试，可在测试节点的本地定义里设置 `block-quic: off`，并用连接详情确认实际发出了 HTTP/3。Mihomo 可把相同的域名规则放在客户端 `rules` 中对应业务规则之前。 [Stash 代理协议](https://stash.wiki/proxy-protocols/proxy-types) · [Stash 分流规则](https://stash.wiki/rules/rule-types) · [Mihomo 分流规则](https://wiki.metacubex.one/config/rules/)
+
+#### 全局限制 UDP/443
+
 [stash/block-quic.stoverride](https://raw.githubusercontent.com/r404r/override-hub/main/stash/block-quic.stoverride)
 
 Stash 专用覆写（`.stoverride`），只做一件事：拒绝 UDP/443，让 HTTP/3 回落到 TCP。与 `ACL4SSR_Online_Full_WithIcon.yaml` 独立，两者可同时启用。

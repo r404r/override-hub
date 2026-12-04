@@ -1,0 +1,7 @@
+name: 按域名限制 UDP 443
+desc: 仅拒绝指定主机的 UDP 443，让支持回退的应用改用 TCP
+
+rules:
+  # example.com 是示例域名。改为实际测出 HTTP/3 故障的主机名。
+  # 多个主机各写一条。只有确需覆盖子域时才使用 DOMAIN-SUFFIX。
+  - 'AND,((NETWORK,UDP),(DST-PORT,443),(DOMAIN,example.com)),REJECT'
