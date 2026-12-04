@@ -1,0 +1,23 @@
+name: UDP 已验节点
+desc: 为 Telegram 和主覆写中的游戏平台分流 UDP，启用前先填写已实测的节点
+
+proxy-groups:
+  - name: UDP 已验节点
+    type: select
+    proxies:
+      - REJECT
+      # 在本地添加实际支持 UDP 的节点原名，再在策略组内选中它。
+      # - '已实测节点原名'
+
+rules:
+  # 这些规则引用主覆写的规则集。启用前确认规则集均已加载。
+  - 'AND,((NETWORK,UDP),(RULE-SET,Telegram)),UDP 已验节点'
+  - 'AND,((NETWORK,UDP),(IP-CIDR,91.105.192.0/23,no-resolve)),UDP 已验节点'
+  - 'AND,((NETWORK,UDP),(IP-CIDR,185.76.151.0/24,no-resolve)),UDP 已验节点'
+  - 'AND,((NETWORK,UDP),(IP-CIDR6,2001:b28:f23c::/48,no-resolve)),UDP 已验节点'
+  - 'AND,((NETWORK,UDP),(IP-CIDR6,2a0a:f280::/32,no-resolve)),UDP 已验节点'
+  - 'AND,((NETWORK,UDP),(RULE-SET,Epic)),UDP 已验节点'
+  - 'AND,((NETWORK,UDP),(RULE-SET,Origin)),UDP 已验节点'
+  - 'AND,((NETWORK,UDP),(RULE-SET,Sony)),UDP 已验节点'
+  - 'AND,((NETWORK,UDP),(RULE-SET,Steam)),UDP 已验节点'
+  - 'AND,((NETWORK,UDP),(RULE-SET,Nintendo)),UDP 已验节点'
