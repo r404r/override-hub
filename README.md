@@ -13,9 +13,10 @@
 
 [ACL4SSR_Online_Full.yaml](https://raw.githubusercontent.com/mihomo-party-org/override-hub/main/yaml/ACL4SSR_Online_Full.yaml)
 
-[ACL4SSR_Online_Full_WithIcon.yaml](https://raw.githubusercontent.com/mihomo-party-org/override-hub/main/yaml/ACL4SSR_Online_Full_WithIcon.yaml)
+- **本仓库定制版（r404r）** · [ACL4SSR_Online_Full_WithIcon.yaml](yaml/ACL4SSR_Online_Full_WithIcon.yaml)。打开文件后点 **Raw**，把地址栏中包含 `r404r/override-hub` 的链接复制到客户端的覆写设置。
+- **上游原版（mihomo-party-org）** · [ACL4SSR_Online_Full_WithIcon.yaml（Raw）](https://raw.githubusercontent.com/mihomo-party-org/override-hub/main/yaml/ACL4SSR_Online_Full_WithIcon.yaml)。使用此入口会加载上游规则，其中没有本仓库的 Telegram UDP 兜底。
 
-本分支的 [Mihomo 主覆写](yaml/ACL4SSR_Online_Full_WithIcon.yaml) 为 `电报消息` 增加了 UDP 兜底，覆盖 Telegram 规则集及补充的 4 个 IPv4／IPv6 网段。当前出口不支持 UDP 时，Mihomo 会跳过原规则，再由紧随其后的拒绝规则拦住该流量。策略组显式选择 `DIRECT` 时仍会直连。遇到语音或视频通话失败，可在 `电报消息` 中切到已验证能转发 UDP 的出口，并在连接日志里检查规则和实际出站。此兜底适用于 Mihomo 主覆写，下面的派生配置仍对应生成时的源版本。
+本仓库定制版为 `电报消息` 增加了 UDP 兜底，覆盖 Telegram 规则集及补充的 4 个 IPv4／IPv6 网段。当前出口不支持 UDP 时，Mihomo 会跳过原规则，再由紧随其后的拒绝规则拦住该流量。策略组显式选择 `DIRECT` 时仍会直连。遇到语音或视频通话失败，可在 `电报消息` 中切到已验证能转发 UDP 的出口，并在连接日志里检查规则和实际出站。此兜底适用于 Mihomo 主覆写，下面的派生配置仍对应生成时的源版本。
 
 [添加直连规则.yaml](https://raw.githubusercontent.com/mihomo-party-org/override-hub/main/yaml/%E6%B7%BB%E5%8A%A0%E7%9B%B4%E8%BF%9E%E8%A7%84%E5%88%99.yaml)
 
