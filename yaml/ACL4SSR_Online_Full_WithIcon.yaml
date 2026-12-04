@@ -1030,6 +1030,13 @@ rules:
   - "IP-CIDR,185.76.151.0/24,电报消息,no-resolve"
   - "IP-CIDR6,2001:b28:f23c::/48,电报消息,no-resolve"
   - "IP-CIDR6,2a0a:f280::/32,电报消息,no-resolve"
+  # Mihomo skips a matched UDP rule if its selected outbound lacks UDP support.
+  # Keep these rejects after the Telegram routes and before unrelated rules.
+  - "AND,((NETWORK,UDP),(RULE-SET,Telegram)),REJECT"
+  - "AND,((NETWORK,UDP),(IP-CIDR,91.105.192.0/23,no-resolve)),REJECT"
+  - "AND,((NETWORK,UDP),(IP-CIDR,185.76.151.0/24,no-resolve)),REJECT"
+  - "AND,((NETWORK,UDP),(IP-CIDR6,2001:b28:f23c::/48,no-resolve)),REJECT"
+  - "AND,((NETWORK,UDP),(IP-CIDR6,2a0a:f280::/32,no-resolve)),REJECT"
   - "RULE-SET,NetEaseMusic,网易音乐"
   - "RULE-SET,Epic,游戏平台"
   - "RULE-SET,Origin,游戏平台"
