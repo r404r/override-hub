@@ -81,6 +81,12 @@ proxy-groups:
       - 香港节点
       - 手动切换
       - DIRECT
+  - name: X
+    icon: https://testingcf.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Twitter.png
+    type: select
+    proxies:
+      - 节点选择
+    include-all: true
   # Automatically test pure US choices; keep the existing node-name filter.
   - name: AI固定出口
     icon: https://testingcf.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/AI.png
@@ -647,6 +653,7 @@ proxy-groups:
       - 手动切换
       - 自动选择
       - 电报消息
+      - X
       - AI固定出口
       - OpenAI
       - Gemini
@@ -866,6 +873,23 @@ rule-providers:
     interval: 86400
     format: text
     type: http
+  # Domain suffixes from ACL4SSR/ACL4SSR Clash/Ruleset/Twitter.list.
+  # Keep the suffixes only to avoid matching unrelated domains containing "twitter".
+  Twitter:
+    type: inline
+    behavior: domain
+    payload:
+      - '+.periscope.tv'
+      - '+.pscp.tv'
+      - '+.t.co'
+      - '+.twimg.co'
+      - '+.twimg.com'
+      - '+.twimg.org'
+      - '+.twitpic.com'
+      - '+.twitter.com'
+      - '+.twitter.jp'
+      - '+.vine.co'
+      - '+.x.com'
   NetEaseMusic:
     url: https://testingcf.jsdelivr.net/gh/ACL4SSR/ACL4SSR@master/Clash/Ruleset/NetEaseMusic.list
     path: ./ruleset/NetEaseMusic.list
@@ -1037,6 +1061,9 @@ rules:
   - "AND,((NETWORK,UDP),(IP-CIDR,185.76.151.0/24,no-resolve)),REJECT"
   - "AND,((NETWORK,UDP),(IP-CIDR6,2001:b28:f23c::/48,no-resolve)),REJECT"
   - "AND,((NETWORK,UDP),(IP-CIDR6,2a0a:f280::/32,no-resolve)),REJECT"
+  - "RULE-SET,Twitter,X"
+  # Keep X UDP on the selected exit or reject it before general proxy rules.
+  - "AND,((NETWORK,UDP),(RULE-SET,Twitter)),REJECT"
   - "RULE-SET,NetEaseMusic,网易音乐"
   - "RULE-SET,Epic,游戏平台"
   - "RULE-SET,Origin,游戏平台"

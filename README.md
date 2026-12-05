@@ -18,6 +18,8 @@
 
 本仓库定制版为 `电报消息` 增加了 UDP 兜底，覆盖 Telegram 规则集及补充的 4 个 IPv4／IPv6 网段。当前出口不支持 UDP 时，Mihomo 会跳过原规则，再由紧随其后的拒绝规则拦住该流量。策略组显式选择 `DIRECT` 时仍会直连。遇到语音或视频通话失败，可在 `电报消息` 中切到已验证能转发 UDP 的出口，并在连接日志里检查规则和实际出站。此兜底适用于 Mihomo 主覆写，下面的派生配置仍对应生成时的源版本。
 
+`X` 是定制版的独立策略组，默认跟随 `节点选择`，也可在组内手选一个实际节点。内置规则集采用 [ACL4SSR Twitter.list](https://github.com/ACL4SSR/ACL4SSR/blob/master/Clash/Ruleset/Twitter.list) 的域名后缀，覆盖 `x.com`、`twitter.com`、`twimg.com`、`t.co` 及各自的子域。后缀随主覆写更新，省去单独下载规则集。Mihomo 在当前出站不支持 UDP 时会拒绝命中这组域名的 UDP，避免落入通用分流。
+
 [添加直连规则.yaml](https://raw.githubusercontent.com/mihomo-party-org/override-hub/main/yaml/%E6%B7%BB%E5%8A%A0%E7%9B%B4%E8%BF%9E%E8%A7%84%E5%88%99.yaml)
 
 ### sing-box
