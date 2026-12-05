@@ -86,7 +86,19 @@ proxy-groups:
     type: select
     proxies:
       - 节点选择
-    include-all: true
+      - 自动选择
+      - 纯日韩台自动
+      - 纯净节点-USA
+      - SPEC节点
+      - SPEC-ORACLE
+      - 狮城节点
+      - 台湾节点
+      - 日本节点
+      - 美国节点
+      - 韩国节点
+      - 香港节点
+      - 手动切换
+      - DIRECT
   # Automatically test pure US choices; keep the existing node-name filter.
   - name: AI固定出口
     icon: https://testingcf.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/AI.png
