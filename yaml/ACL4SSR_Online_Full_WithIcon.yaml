@@ -34,6 +34,8 @@ proxy-groups:
     url: https://www.gstatic.com/generate_204?override-hub=204
     expected-status: 204
     include-all: true
+    # Match complete subscription notices while preserving ordinary node names.
+    exclude-filter: '(?i)^\s*(?:剩余流量(?:\s*[:：]\s*[0-9]+(?:\.[0-9]+)?\s*(?:[KMGT]i?)?B)?|(?:套餐到期|订阅到期)(?:\s*[:：]\s*[0-9]{4}-[0-9]{1,2}-[0-9]{1,2})?)\s*$'
     empty-fallback: REJECT
     interval: 300
     tolerance: 50
@@ -91,6 +93,19 @@ proxy-groups:
       - 纯净节点-USA
       - SPEC节点
       - SPEC-ORACLE
+      - 狮城节点
+      - 台湾节点
+      - 日本节点
+      - 美国节点
+      - 韩国节点
+      - 香港节点
+      - 手动切换
+      - DIRECT
+  - name: 网络检测
+    icon: https://testingcf.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/Speedtest.png
+    type: select
+    proxies:
+      - 节点选择
       - 狮城节点
       - 台湾节点
       - 日本节点
@@ -902,6 +917,21 @@ rule-providers:
       - '+.twitter.jp'
       - '+.vine.co'
       - '+.x.com'
+  # Public IP and DNS diagnostics, based on Perfect-Rules' network-test list.
+  NetworkTest:
+    type: inline
+    behavior: domain
+    payload:
+      - ipinfo.io
+      - api.ipify.org
+      - api64.ipify.org
+      - ifconfig.me
+      - icanhazip.com
+      - dnsleaktest.com
+      - www.dnsleaktest.com
+      - ipleak.net
+      - www.ipleak.net
+      - '+.browserleaks.com'
   NetEaseMusic:
     url: https://testingcf.jsdelivr.net/gh/ACL4SSR/ACL4SSR@master/Clash/Ruleset/NetEaseMusic.list
     path: ./ruleset/NetEaseMusic.list
@@ -1090,6 +1120,7 @@ rules:
   - "RULE-SET,Bilibili,哔哩哔哩"
   - "RULE-SET,ChinaMedia,国内媒体"
   - "RULE-SET,ProxyMedia,国外媒体"
+  - "RULE-SET,NetworkTest,网络检测"
   - "RULE-SET,ProxyGFWlist,节点选择"
   - "RULE-SET,ChinaDomain,全球直连"
   - "RULE-SET,ChinaCompanyIp,全球直连"
