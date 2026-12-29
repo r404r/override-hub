@@ -22,6 +22,7 @@
 
 - **网络检测**默认跟随 `节点选择`。可单独选地区组、`手动切换` 或 `DIRECT`，用 `ipinfo.io` 查看出口，用 `dnsleaktest.com` 查看浏览器测试报告的 DNS 解析器，再在连接详情核对 `NetworkTest` 和实际出站。规则清单参考 [Perfect-Rules](https://github.com/n0de-sudo/Perfect-Rules/blob/04a2304f5581684f3362083803193b2e4a38f3d5/Clash/rules/network-test.yaml)。
 - **Perplexity** 的 `pplx.ai` 短链和 `pplx-res.cloudinary.com` 图片主机随主站走 `AI中转`。客户端缓存了旧规则时，刷新 `AI-Transit` 规则集即可生效。 [MetaCubeX 域名清单](https://github.com/MetaCubeX/meta-rules-dat/blob/meta/geo/geosite/classical/perplexity.yaml)
+- **meta-ai** 统一分流 `muse.ai`、`meta.ai`、`metaaivm.com`、`metaaiusercontent.com` 及其子域。组内候选项和顺序与 `AI-MIX` 一致，默认跟随 `AI固定出口`。需要锁定单个出口时，在 `meta-ai` 选 `手动切换`，再到 `手动切换` 组指定节点。 [MetaCubeX 域名清单](https://github.com/MetaCubeX/meta-rules-dat/blob/meta/geo/geosite/classical/meta-ai.yaml)
 - **自动选择**按名称排除形如 `剩余流量：18.5 GB`、`套餐到期：2027-01-31` 的订阅公告。筛选只应用于该测速组，`手动切换` 仍可看到完整节点列表。Stash 将 `exclude-filter` 标为 iOS／tvOS／macOS 5.1+ Beta，可通过策略组成员核对是否生效。 [Stash 策略组文档](https://stash.wiki/proxy-protocols/proxy-groups#过滤与排除节点)
 
 [添加直连规则.yaml](https://raw.githubusercontent.com/mihomo-party-org/override-hub/main/yaml/%E6%B7%BB%E5%8A%A0%E7%9B%B4%E8%BF%9E%E8%A7%84%E5%88%99.yaml)

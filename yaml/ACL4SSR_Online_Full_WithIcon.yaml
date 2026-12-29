@@ -187,6 +187,25 @@ proxy-groups:
       - 香港节点
       - 手动切换
       - DIRECT
+  - name: meta-ai
+    icon: https://testingcf.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/AI.png
+    type: select
+    proxies:
+      - AI固定出口
+      - 节点选择
+      - 自动选择
+      - 纯日韩台自动
+      - 纯净节点
+      - 纯净节点-USA
+      - SPEC节点
+      - SPEC-ORACLE
+      - 狮城节点
+      - 台湾节点
+      - 日本节点
+      - 美国节点
+      - 韩国节点
+      - 手动切换
+      - DIRECT
   - name: AI中转
     icon: https://testingcf.jsdelivr.net/gh/Koolson/Qure@master/IconSet/Color/AI.png
     type: select
@@ -685,6 +704,7 @@ proxy-groups:
       - OpenAI
       - Gemini
       - Claude
+      - meta-ai
       - AI中转
       - AI-MIX
       - 共享服务
@@ -1085,6 +1105,11 @@ rules:
   - "RULE-SET,OpenAI,OpenAI"
   - "RULE-SET,Gemini,Gemini"
   - "RULE-SET,Anthropic,Claude"
+  # Keep Muse and Meta AI on the same selected exit before generic AI/proxy rules.
+  - "DOMAIN-SUFFIX,muse.ai,meta-ai"
+  - "DOMAIN-SUFFIX,meta.ai,meta-ai"
+  - "DOMAIN-SUFFIX,metaaivm.com,meta-ai"
+  - "DOMAIN-SUFFIX,metaaiusercontent.com,meta-ai"
   - "RULE-SET,AI-MIX,AI-MIX"
   - "RULE-SET,Bing,微软Bing"
   - "RULE-SET,OneDrive,微软云盘"
